@@ -1,0 +1,8 @@
+id;typ;hostname;ip;standort;status;anschaffung;zusatz1;zusatz2
+1;SERVER;srv-dc01;192.168.10.10;Serverraum;AKTIV;2020-03-15;Windows Server 2022;64
+2;SERVER;srv-file01;192.168.10.11;Serverraum;AKTIV;2019-06-01;Ubuntu Server 24.04;32
+3;SWITCH;sw-core01;192.168.10.2;Serverraum;AKTIV;2021-09-20;48;true
+4;ROUTER;rt-edge01;192.168.10.1;Serverraum;AKTIV;2022-01-10;8;true
+5;CLIENT;pc-buero01;192.168.20.21;Büro 1.01;AKTIV;2023-04-03;Windows 11;m.mustermann
+6;CLIENT;pc-buero02;192.168.20.22;Büro 1.02;WARTUNG;2018-11-12;Windows 10;e.beispiel
+7;CLIENT;nb-lager01;192.168.20.30;Lager;DEFEKT;2024-02-19;Windows 11;lager
