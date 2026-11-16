@@ -7,6 +7,14 @@ Hier sind Karims Programmier-Projekte, dazu eine kleine Übersicht mit Tipps und
 | Projekt | Sprache | Beschreibung |
 |---|---|---|
 | [it-inventar](it-inventar/) | Java 17 | IT-Inventarverwaltung für die Konsole mit Subnetzrechner, Erreichbarkeitsprüfung und CSV-Speicherung |
+| [python/log-analyse](python/log-analyse/) | Python 3 | Wertet SSH-Logins aus einer Logdatei aus: Fehlversuche pro IP und Benutzer |
+| [python/backup-tool](python/backup-tool/) | Python 3 | Sichert einen Ordner als ZIP mit Zeitstempel und löscht alte Sicherungen |
+| [python/passwort-generator](python/passwort-generator/) | Python 3 | Erzeugt sichere Passwörter und schätzt die Stärke eines Passworts |
+| [java/zahlen-umrechner](java/zahlen-umrechner/) | Java 17 | Rechnet zwischen Dezimal, Binär, Hex und Oktal um, IPv4 in Binärschreibweise |
+| [java/raid-rechner](java/raid-rechner/) | Java 17 | Nutzbare Kapazität und Ausfallsicherheit für RAID 0, 1, 5, 6 und 10 |
+| [java/ticket-system](java/ticket-system/) | Java 17 | Kleines Helpdesk-Ticketsystem für die Konsole mit Speicherung in einer Datei |
+
+Die Python-Projekte brauchen nur die Standardbibliothek, die Tests laufen mit `python -m unittest` im jeweiligen Ordner. Die kleinen Java-Projekte starten ohne Maven, der Aufruf steht oben in der jeweiligen Datei.
 
 ## Java – Tipps und Befehle
 
