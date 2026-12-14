@@ -14,10 +14,8 @@ public class ErreichbarkeitsPruefer {
         this.timeoutMs = timeoutMs;
     }
 
-    /**
-     * Ping-ähnliche Prüfung. Hinweis: Ohne Administratorrechte nutzt Java statt ICMP
-     * einen TCP-Verbindungsversuch auf Port 7, das Ergebnis kann daher von "ping" abweichen.
-     */
+    // Wie ein Ping. Ohne Adminrechte schickt Java aber kein ICMP, sondern versucht eine
+    // TCP-Verbindung auf Port 7. Deshalb kann das Ergebnis anders sein als bei ping in der Konsole.
     public boolean istErreichbar(IPv4Adresse ip) {
         try {
             return InetAddress.getByName(ip.toString()).isReachable(timeoutMs);
@@ -26,7 +24,7 @@ public class ErreichbarkeitsPruefer {
         }
     }
 
-    /** Prüft, ob ein einzelner TCP-Port Verbindungen annimmt (z. B. 22 für SSH, 3389 für RDP). */
+    // testet ob ein Port offen ist, z.B. 22 (SSH) oder 3389 (RDP)
     public boolean istPortOffen(IPv4Adresse ip, int port) {
         if (port < 1 || port > 65535) {
             throw new IllegalArgumentException("Port muss zwischen 1 und 65535 liegen.");
