@@ -8,8 +8,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Verwaltet alle Artikel. Die Artikel liegen in einer Map,
- * Schluessel ist die Artikelnummer (wie ein Primaerschluessel in SQL).
+ * Verwaltet alle Artikel. Schlüssel in der Map ist die Artikelnummer,
+ * so wie der Primärschlüssel in einer Datenbanktabelle.
  */
 public class Lager {
 
