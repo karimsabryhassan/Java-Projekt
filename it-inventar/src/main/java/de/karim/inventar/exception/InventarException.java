@@ -1,6 +1,6 @@
 package de.karim.inventar.exception;
 
-/** Fachlicher Fehler im Inventar (z. B. doppelte IP, ungültige Eingabe). */
+// eigene Exception, z.B. bei doppelter IP oder falscher Eingabe
 public class InventarException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
