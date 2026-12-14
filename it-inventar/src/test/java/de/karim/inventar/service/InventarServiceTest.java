@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class InventarServiceTest {
 
-    /** Test-Double: hält die Daten nur im Speicher, damit kein Test Dateien anfasst. */
+    // Fake-Repository, speichert nur im Arbeitsspeicher. So fassen die Tests keine echte Datei an.
     private static class SpeicherRepository implements GeraeteRepository {
         List<Geraet> gespeichert = new ArrayList<>();
 
