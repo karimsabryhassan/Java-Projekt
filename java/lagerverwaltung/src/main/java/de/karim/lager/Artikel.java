@@ -2,11 +2,7 @@ package de.karim.lager;
 
 import java.util.Objects;
 
-/**
- * Ein Artikel im Lager.
- * Zeigt die OOP-Grundlagen: private Attribute, Konstruktor, Getter,
- * und Methoden, die den Zustand nur kontrolliert veraendern (Kapselung).
- */
+/** Ein Artikel im Lager mit Nummer, Name, Preis und Bestand. */
 public class Artikel {
 
     private final String artikelnummer;
@@ -49,21 +45,21 @@ public class Artikel {
         return bestand;
     }
 
-    /** Wert dieses Artikels im Lager (Preis x Bestand). */
+    // Preis * Bestand
     public double getLagerwert() {
         return preis * bestand;
     }
 
     public void einlagern(int menge) {
         if (menge <= 0) {
-            throw new IllegalArgumentException("Menge muss groesser als 0 sein.");
+            throw new IllegalArgumentException("Menge muss größer als 0 sein.");
         }
         bestand += menge;
     }
 
     public void auslagern(int menge) {
         if (menge <= 0) {
-            throw new IllegalArgumentException("Menge muss groesser als 0 sein.");
+            throw new IllegalArgumentException("Menge muss größer als 0 sein.");
         }
         if (menge > bestand) {
             throw new IllegalStateException(
