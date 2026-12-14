@@ -7,10 +7,8 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.Objects;
 
-/**
- * Abstrakte Basisklasse für alle Geräte im Inventar.
- * Gemeinsame Eigenschaften liegen hier, typ-spezifische in den Unterklassen.
- */
+// Oberklasse für alle Geräte. Was alle gemeinsam haben steht hier,
+// den Rest haben Server, Client und NetzwerkGeraet selbst.
 public abstract class Geraet {
 
     private final int id;
@@ -33,7 +31,7 @@ public abstract class Geraet {
         this.anschaffungsDatum = Objects.requireNonNull(anschaffungsDatum, "Anschaffungsdatum fehlt");
     }
 
-    /** Prüft Pflichtfelder. Semikolon und Zeilenumbruch sind wegen des CSV-Formats verboten. */
+    // Pflichtfeld prüfen. ; und Zeilenumbruch sind verboten, sonst geht die CSV-Datei kaputt
     protected static String pruefeText(String wert, String feldName) {
         if (wert == null || wert.isBlank()) {
             throw new InventarException(feldName + " darf nicht leer sein.");
@@ -46,10 +44,10 @@ public abstract class Geraet {
 
     public abstract GeraeteTyp getTyp();
 
-    /** Typ-spezifische Zusatzinfos für die Anzeige. */
+    // Zusatzinfos für die Anzeige, je nach Gerät anders
     public abstract String getDetails();
 
-    /** Typ-spezifische Felder für die CSV-Speicherung (immer genau zwei). */
+    // die zwei extra Spalten in der CSV (zusatz1 und zusatz2)
     public abstract String[] getZusatzFelder();
 
     public int alterInJahren(LocalDate stichtag) {
