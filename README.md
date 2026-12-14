@@ -13,8 +13,9 @@ Hier sind Karims Programmier-Projekte, dazu eine kleine Übersicht mit Tipps und
 | [java/zahlen-umrechner](java/zahlen-umrechner/) | Java 17 | Rechnet zwischen Dezimal, Binär, Hex und Oktal um, IPv4 in Binärschreibweise |
 | [java/raid-rechner](java/raid-rechner/) | Java 17 | Nutzbare Kapazität und Ausfallsicherheit für RAID 0, 1, 5, 6 und 10 |
 | [java/ticket-system](java/ticket-system/) | Java 17 | Kleines Helpdesk-Ticketsystem für die Konsole mit Speicherung in einer Datei |
+| [java/lagerverwaltung](java/lagerverwaltung/) | Java 17 | Lagerverwaltung für die Konsole: Artikel anlegen, ein- und auslagern, Mindestbestand und Lagerwert, mit Maven und JUnit-Tests |
 
-Die Python-Projekte brauchen nur die Standardbibliothek, die Tests laufen mit `python -m unittest` im jeweiligen Ordner. Die kleinen Java-Projekte starten ohne Maven, der Aufruf steht oben in der jeweiligen Datei.
+Die Python-Projekte brauchen nur die Standardbibliothek, die Tests laufen mit `python -m unittest` im jeweiligen Ordner. Die kleinen Java-Projekte starten ohne Maven, der Aufruf steht oben in der jeweiligen Datei. `it-inventar` und `java/lagerverwaltung` sind Maven-Projekte, wie man sie startet, steht in ihrer eigenen README.
 
 ## Java – Tipps und Befehle
 
