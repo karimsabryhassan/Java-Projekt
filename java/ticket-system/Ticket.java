@@ -45,7 +45,7 @@ public class Ticket {
         this.status = status;
     }
 
-    /** Eine Zeile für die Speicherdatei. */
+    // Ticket als eine Zeile für die Datei
     public String alsZeile() {
         return String.join(";", String.valueOf(id), titel, melder, prioritaet.name(), status.name(),
                 erstellt.toString());
