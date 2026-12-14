@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Geschäftslogik des Inventars: Anlegen, Suchen, Filtern, Auswerten. */
+// Hier passiert die eigentliche Logik: anlegen, suchen, filtern, auswerten
 public class InventarService {
 
     private final GeraeteRepository repository;
@@ -27,7 +27,7 @@ public class InventarService {
         this.geraete = new ArrayList<>(repository.ladeAlle());
     }
 
-    /** Nächste freie ID (höchste vorhandene + 1). */
+    // höchste ID + 1
     public int naechsteId() {
         return geraete.stream().mapToInt(Geraet::getId).max().orElse(0) + 1;
     }
@@ -40,7 +40,7 @@ public class InventarService {
             if (vorhanden.getHostname().equals(neu.getHostname())) {
                 throw new InventarException("Der Hostname " + neu.getHostname() + " ist bereits vergeben.");
             }
-            // Ausgemusterte Geräte geben ihre IP wieder frei.
+            // ausgemusterte Geräte brauchen ihre IP nicht mehr
             if (vorhanden.getStatus() != GeraeteStatus.AUSGEMUSTERT
                     && vorhanden.getIpAdresse().equals(neu.getIpAdresse())) {
                 throw new InventarException("Die IP " + neu.getIpAdresse() + " wird bereits von "
@@ -73,7 +73,7 @@ public class InventarService {
         return geraete.stream().sorted(Comparator.comparingInt(Geraet::getId)).toList();
     }
 
-    /** Sucht in Hostname, IP, Standort und Details (Groß-/Kleinschreibung egal). */
+    // sucht in Hostname, IP, Standort und Details, Groß-/Kleinschreibung egal
     public List<Geraet> suche(String begriff) {
         String b = begriff.toLowerCase().trim();
         return alle().stream()
@@ -92,7 +92,7 @@ public class InventarService {
         return alle().stream().filter(g -> g.getTyp() == typ).toList();
     }
 
-    /** Alle Geräte, deren IP im Subnetz liegt, sortiert nach IP. */
+    // alle Geräte im Subnetz, nach IP sortiert
     public List<Geraet> imSubnetz(Subnetz subnetz) {
         return geraete.stream()
                 .filter(g -> subnetz.enthaelt(g.getIpAdresse()))
@@ -100,7 +100,7 @@ public class InventarService {
                 .toList();
     }
 
-    /** Geräte, die am Stichtag mindestens so viele Jahre alt und noch nicht ausgemustert sind. */
+    // Geräte die zu alt sind und noch nicht ausgemustert
     public List<Geraet> austauschKandidaten(int mindestAlterJahre, LocalDate stichtag) {
         return alle().stream()
                 .filter(g -> g.getStatus() != GeraeteStatus.AUSGEMUSTERT)
@@ -108,7 +108,7 @@ public class InventarService {
                 .toList();
     }
 
-    /** Erste freie Host-Adresse im Subnetz, die kein aktives Gerät belegt. */
+    // erste freie IP im Subnetz (ausgemusterte Geräte zählen nicht als belegt)
     public Optional<IPv4Adresse> naechsteFreieIp(Subnetz subnetz) {
         List<Integer> belegt = geraete.stream()
                 .filter(g -> g.getStatus() != GeraeteStatus.AUSGEMUSTERT)
