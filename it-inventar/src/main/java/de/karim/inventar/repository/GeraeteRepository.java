@@ -4,10 +4,8 @@ import de.karim.inventar.model.Geraet;
 
 import java.util.List;
 
-/**
- * Schnittstelle für die Speicherung. Der Service kennt nur dieses Interface,
- * dadurch ließe sich die CSV-Datei später z. B. durch eine Datenbank ersetzen.
- */
+// Interface fürs Speichern. Der Service kennt nur das hier,
+// so kann ich später statt der CSV-Datei auch eine Datenbank nehmen.
 public interface GeraeteRepository {
 
     List<Geraet> ladeAlle();
