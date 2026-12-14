@@ -1,8 +1,12 @@
 # Java / Maven
 target/
+out/
 *.class
 *.jar
 *.log
+
+# wird vom Ticket-System beim Starten angelegt
+tickets.csv
 
 # Python
 __pycache__/
