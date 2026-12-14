@@ -3,10 +3,7 @@ package de.karim.lager;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Konsolen-Menue fuer die Lagerverwaltung.
- * Starten in IntelliJ: Rechtsklick auf Main -> Run 'Main.main()'.
- */
+/** Konsolen-Menü für die Lagerverwaltung. */
 public class Main {
 
     private static final int MINDESTMENGE = 5;
@@ -43,7 +40,7 @@ public class Main {
                 System.out.println("Fehler: " + e.getMessage());
             }
         }
-        System.out.println("Tschuess!");
+        System.out.println("Tschüss!");
     }
 
     private void menueAnzeigen() {
@@ -53,7 +50,7 @@ public class Main {
         System.out.println("3) Einlagern");
         System.out.println("4) Auslagern");
         System.out.println("5) Artikel suchen");
-        System.out.println("6) Artikel loeschen");
+        System.out.println("6) Artikel löschen");
         System.out.println("7) Niedriger Bestand (< " + MINDESTMENGE + ")");
         System.out.println("8) Gesamtwert");
         System.out.println("0) Beenden");
@@ -97,7 +94,7 @@ public class Main {
 
     private void artikelLoeschen() {
         String nummer = eingabe("Artikelnummer: ");
-        System.out.println(lager.entfernen(nummer) ? "Geloescht." : "Nicht gefunden.");
+        System.out.println(lager.entfernen(nummer) ? "Gelöscht." : "Nicht gefunden.");
     }
 
     private void niedrigenBestandAnzeigen() {
