@@ -17,10 +17,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Speichert das Inventar als CSV-Datei (Trennzeichen: Semikolon).
- * Spalten: id;typ;hostname;ip;standort;status;anschaffung;zusatz1;zusatz2
- */
+// speichert alles in einer CSV-Datei mit ; als Trenner
+// Spalten: id;typ;hostname;ip;standort;status;anschaffung;zusatz1;zusatz2
 public class CsvGeraeteRepository implements GeraeteRepository {
 
     private static final String KOPFZEILE = "id;typ;hostname;ip;standort;status;anschaffung;zusatz1;zusatz2";
