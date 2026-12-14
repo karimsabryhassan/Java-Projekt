@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Verwaltet die Tickets und speichert sie nach jeder Änderung in einer Textdatei. */
+// verwaltet die Tickets und speichert nach jeder Änderung in die Datei
 public class TicketSystem {
 
     private final Path datei;
@@ -39,7 +39,7 @@ public class TicketSystem {
         speichern();
     }
 
-    /** Nicht erledigte Tickets, wichtigste zuerst, bei gleicher Priorität das ältere zuerst. */
+    // alle offenen Tickets, wichtigste zuerst. Bei gleicher Priorität das ältere zuerst
     public List<Ticket> offene() {
         return tickets.stream()
                 .filter(t -> t.getStatus() != Ticket.Status.ERLEDIGT)
