@@ -2,10 +2,8 @@ package de.karim.inventar.netz;
 
 import de.karim.inventar.exception.InventarException;
 
-/**
- * Ein IPv4-Subnetz in CIDR-Schreibweise, z. B. 192.168.10.0/24.
- * Berechnet Netzadresse, Broadcast, Subnetzmaske und Host-Bereich.
- */
+// Subnetz in CIDR-Schreibweise, z.B. 192.168.10.0/24
+// rechnet Netzadresse, Maske, Broadcast und Host-Bereich aus
 public final class Subnetz {
 
     private final IPv4Adresse netzAdresse;
@@ -16,7 +14,7 @@ public final class Subnetz {
         this.praefix = praefix;
     }
 
-    /** Akzeptiert auch Host-Adressen wie "192.168.10.77/24" und rechnet auf die Netzadresse zurück. */
+    // geht auch mit einer Host-Adresse wie 192.168.10.77/24, dann wird die Netzadresse ausgerechnet
     public static Subnetz parse(String cidr) {
         if (cidr == null || !cidr.contains("/")) {
             throw new InventarException("CIDR-Schreibweise erwartet, z. B. 192.168.10.0/24");
@@ -39,7 +37,7 @@ public final class Subnetz {
     }
 
     private static int maskenWert(int praefix) {
-        // Sonderfall /0: ein Shift um 32 Bit würde in Java nichts verschieben.
+        // Achtung bei /0: -1 << 32 verschiebt in Java gar nicht, deshalb extra abfangen
         return praefix == 0 ? 0 : -1 << (32 - praefix);
     }
 
@@ -59,7 +57,8 @@ public final class Subnetz {
         return new IPv4Adresse(netzAdresse.wert() | ~maskenWert(praefix));
     }
 
-    /** Anzahl nutzbarer Host-Adressen. /31 (Punkt-zu-Punkt, RFC 3021) hat 2, /32 hat 1. */
+    // nutzbare Hosts = 2^(32-Präfix) - 2
+    // Ausnahmen: /31 hat 2 (Punkt-zu-Punkt-Verbindung) und /32 hat 1
     public long getAnzahlHosts() {
         if (praefix == 32) {
             return 1;
