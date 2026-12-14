@@ -25,7 +25,7 @@ def auswerten(zeilen):
 
 
 def verdaechtige_ips(pro_ip, schwelle):
-    """IPs mit mindestens `schwelle` Fehlversuchen, die meisten zuerst."""
+    """Alle IPs mit mindestens so vielen Fehlversuchen wie schwelle, die meisten zuerst."""
     return [(ip, anzahl) for ip, anzahl in pro_ip.most_common() if anzahl >= schwelle]
 
 
