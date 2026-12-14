@@ -1,11 +1,8 @@
 import java.util.Scanner;
 
-/**
- * Berechnet nutzbare Kapazität und Ausfallsicherheit für RAID 0, 1, 5, 6 und 10.
- *
- * Start:  java RaidRechner.java 5 4 2000     (Level, Anzahl Platten, Größe je Platte in GB)
- * Ohne Argumente fragt das Programm die Werte ab.
- */
+// RAID-Rechner: wie viel Speicher nutzbar ist und wie viele Platten ausfallen dürfen
+// Start: java RaidRechner.java 5 4 2000  (Level, Anzahl Platten, GB pro Platte)
+// ohne Argumente fragt das Programm alles ab
 public class RaidRechner {
 
     record Ergebnis(int level, int platten, double nutzbarGb, int ausfallsicher, double effizienzProzent) {
