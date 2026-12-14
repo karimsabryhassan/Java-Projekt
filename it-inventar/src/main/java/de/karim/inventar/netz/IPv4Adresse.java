@@ -2,13 +2,11 @@ package de.karim.inventar.netz;
 
 import de.karim.inventar.exception.InventarException;
 
-/**
- * Eine IPv4-Adresse, intern als 32-Bit-Zahl gespeichert.
- * So lassen sich Netz- und Broadcast-Adresse mit Bit-Operationen berechnen.
- */
+// IPv4-Adresse, gespeichert als eine 32-Bit-Zahl.
+// Damit kann man Netz- und Broadcast-Adresse einfach mit & und | ausrechnen.
 public record IPv4Adresse(int wert) implements Comparable<IPv4Adresse> {
 
-    /** Wandelt z. B. "192.168.10.5" in eine IPv4Adresse um. */
+    // "192.168.10.5" -> IPv4Adresse
     public static IPv4Adresse parse(String text) {
         if (text == null) {
             throw new InventarException("IP-Adresse fehlt.");
@@ -33,7 +31,7 @@ public record IPv4Adresse(int wert) implements Comparable<IPv4Adresse> {
         return new IPv4Adresse(wert);
     }
 
-    /** Vorzeichenloser Wert (0 bis 4.294.967.295), nötig für Vergleiche. */
+    // int hat in Java ein Vorzeichen, deshalb für Vergleiche als long (0 bis 4.294.967.295)
     public long alsLong() {
         return Integer.toUnsignedLong(wert);
     }
