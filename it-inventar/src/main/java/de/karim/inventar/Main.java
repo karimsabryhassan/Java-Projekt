@@ -9,9 +9,8 @@ import de.karim.inventar.ui.KonsolenMenue;
 import java.nio.file.Path;
 import java.util.Scanner;
 
-/**
- * Einstiegspunkt. Optionales Argument: Pfad zur CSV-Datei (Standard: daten/inventar.csv).
- */
+// Startpunkt. Als Argument kann man einen anderen Pfad zur CSV-Datei angeben,
+// sonst wird daten/inventar.csv genommen.
 public class Main {
 
     public static void main(String[] args) {
