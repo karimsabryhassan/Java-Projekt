@@ -1,12 +1,8 @@
 import java.util.Scanner;
 
-/**
- * Rechnet Zahlen zwischen Dezimal, Binär, Hexadezimal und Oktal um
- * und zeigt IPv4-Adressen in Binärschreibweise.
- *
- * Start:  java ZahlenUmrechner.java 255 0xFF 0b1010 192.168.1.1
- * Ohne Argumente startet der interaktive Modus.
- */
+// Rechnet zwischen Dezimal, Binär, Hex und Oktal um und zeigt IPs in Binär
+// Start: java ZahlenUmrechner.java 255 0xFF 0b1010 192.168.1.1
+// ohne Argumente kann man die Zahlen nacheinander eintippen
 public class ZahlenUmrechner {
 
     public static void main(String[] args) {
@@ -46,7 +42,7 @@ public class ZahlenUmrechner {
         }
     }
 
-    /** Erkennt die Basis am Präfix: 0x = hexadezimal, 0b = binär, 0o = oktal, sonst dezimal. */
+    // 0x = hex, 0b = binär, 0o = oktal, sonst dezimal
     static long parse(String text) {
         String t = text.toLowerCase().replace("_", "");
         long zahl;
@@ -65,7 +61,7 @@ public class ZahlenUmrechner {
         return zahl;
     }
 
-    /** Füllt links mit Nullen auf volle 4er-Gruppen auf: 101010 wird 0010 1010. */
+    // vorne mit Nullen auffüllen und in 4er-Gruppen teilen: 101010 -> 0010 1010
     static String gruppiert(String binaer) {
         int fehlend = (4 - binaer.length() % 4) % 4;
         String voll = "0".repeat(fehlend) + binaer;
@@ -79,7 +75,7 @@ public class ZahlenUmrechner {
         return sb.toString();
     }
 
-    /** 192.168.1.1 wird 11000000.10101000.00000001.00000001 */
+    // 192.168.1.1 -> 11000000.10101000.00000001.00000001
     static String ipBinaer(String ip) {
         String[] oktette = ip.split("\\.", -1);
         if (oktette.length != 4) {
