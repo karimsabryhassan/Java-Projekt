@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def sichern(quelle, ziel, jetzt=None):
-    """Packt `quelle` in eine ZIP-Datei unter `ziel` und gibt deren Pfad zurück."""
+    """Packt den Ordner quelle als ZIP nach ziel und gibt den Pfad zurück."""
     quelle, ziel = Path(quelle), Path(ziel)
     if not quelle.is_dir():
         raise NotADirectoryError(f"Quellordner nicht gefunden: {quelle}")
@@ -21,7 +21,7 @@ def sichern(quelle, ziel, jetzt=None):
 
 
 def aufraeumen(ziel, name, behalten):
-    """Behält die `behalten` neuesten Sicherungen von `name` und löscht den Rest."""
+    """Lässt nur die neuesten Backups übrig, die älteren werden gelöscht."""
     sicherungen = sorted(Path(ziel).glob(f"{name}_*.zip"))
     zu_loeschen = sicherungen[:-behalten] if behalten > 0 else sicherungen
     for alt in zu_loeschen:
