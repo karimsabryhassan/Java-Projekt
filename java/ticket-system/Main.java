@@ -3,12 +3,8 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Kleines Helpdesk-Ticketsystem für die Konsole.
- *
- * Start:  javac *.java
- *         java Main
- */
+// Helpdesk-Ticketsystem für die Konsole
+// Starten: javac *.java und dann java Main
 public class Main {
 
     public static void main(String[] args) throws IOException {
@@ -41,7 +37,7 @@ public class Main {
                         default -> System.out.println("Unbekannte Auswahl.");
                     }
                 } catch (IllegalArgumentException e) {
-                    // deckt auch NumberFormatException und unbekannte Enum-Werte ab
+                    // NumberFormatException und falsche Enum-Werte landen auch hier
                     System.out.println("Ungültige Eingabe: " + e.getMessage());
                 }
             }
