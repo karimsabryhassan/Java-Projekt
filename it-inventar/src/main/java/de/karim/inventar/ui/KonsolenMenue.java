@@ -17,7 +17,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
 
-/** Textmenü für die Konsole. Enthält nur Ein-/Ausgabe, keine Fachlogik. */
+// Menü für die Konsole. Hier ist nur Ein- und Ausgabe drin, die Logik ist im Service.
 public class KonsolenMenue {
 
     private final InventarService service;
@@ -155,7 +155,7 @@ public class KonsolenMenue {
         zeigeListe(service.austauschKandidaten(5, LocalDate.now()));
     }
 
-    // ---------- Eingabe-Hilfsmethoden ----------
+    // Hilfsmethoden für die Eingabe
 
     private String lies(String frage) {
         System.out.print(frage + ": ");
